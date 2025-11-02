@@ -185,9 +185,12 @@ function blogtalk_set_default_options(): void {
 function blogtalk_init(): void {
     // Lade Textdomain für Übersetzungen
     load_plugin_textdomain('blogtalk', false, dirname(plugin_basename(__FILE__)) . '/languages');
-    
+
     // Initialisiere Haupt-Plugin-Klasse
     BlogTalk_Core::get_instance();
+
+    // Lade OpenCode-Qolaba Adapter REST API
+    require_once BLOGTALK_PLUGIN_DIR . 'includes/class-opencode-qolaba-rest-api.php';
 }
 add_action('plugins_loaded', 'blogtalk_init');
 

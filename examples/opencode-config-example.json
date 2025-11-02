@@ -1,0 +1,153 @@
+{
+  "// OpenCode Konfiguration für Qolaba Adapter": "",
+  "// Kopieren Sie diese Datei in Ihre OpenCode-Konfiguration": "",
+  "// und passen Sie die Werte an Ihre Installation an": "",
+
+  "api": {
+    "type": "openai",
+    "baseURL": "https://ihre-wordpress-site.de/wp-json/opencode-qolaba/v1",
+    "apiKey": "IHR_QOLABA_API_KEY",
+    "defaultModel": "gpt-4"
+  },
+
+  "models": {
+    "available": [
+      {
+        "id": "gpt-4o",
+        "name": "GPT-4o (via Qolaba)",
+        "provider": "OpenAI",
+        "contextWindow": 128000,
+        "description": "Neuestes GPT-4 Modell"
+      },
+      {
+        "id": "gpt-4o-mini",
+        "name": "GPT-4o Mini (via Qolaba)",
+        "provider": "OpenAI",
+        "contextWindow": 128000,
+        "description": "Kompaktes GPT-4 Modell"
+      },
+      {
+        "id": "gpt-4-turbo",
+        "name": "GPT-4 Turbo (via Qolaba)",
+        "provider": "OpenAI",
+        "contextWindow": 128000,
+        "description": "Schnelles GPT-4"
+      },
+      {
+        "id": "gpt-4",
+        "name": "GPT-4 (via Qolaba)",
+        "provider": "OpenAI",
+        "contextWindow": 8192,
+        "description": "Standard GPT-4"
+      },
+      {
+        "id": "gpt-3.5-turbo",
+        "name": "GPT-3.5 Turbo (via Qolaba)",
+        "provider": "OpenAI",
+        "contextWindow": 16385,
+        "description": "Schnelles und günstiges Modell"
+      },
+      {
+        "id": "claude-3-opus",
+        "name": "Claude 3 Opus (via Qolaba)",
+        "provider": "Anthropic",
+        "contextWindow": 200000,
+        "description": "Stärkstes Claude-Modell"
+      },
+      {
+        "id": "claude-3-sonnet",
+        "name": "Claude 3 Sonnet (via Qolaba)",
+        "provider": "Anthropic",
+        "contextWindow": 200000,
+        "description": "Ausgewogenes Claude-Modell"
+      },
+      {
+        "id": "claude-3-haiku",
+        "name": "Claude 3 Haiku (via Qolaba)",
+        "provider": "Anthropic",
+        "contextWindow": 200000,
+        "description": "Schnellstes Claude-Modell"
+      },
+      {
+        "id": "gemini-pro",
+        "name": "Gemini Pro (via Qolaba)",
+        "provider": "Google",
+        "contextWindow": 32768,
+        "description": "Googles leistungsstarkes LLM"
+      },
+      {
+        "id": "gemini-pro-vision",
+        "name": "Gemini Pro Vision (via Qolaba)",
+        "provider": "Google",
+        "contextWindow": 32768,
+        "description": "Mit Bildverarbeitung"
+      },
+      {
+        "id": "mistral-large",
+        "name": "Mistral Large (via Qolaba)",
+        "provider": "Mistral AI",
+        "contextWindow": 32000,
+        "description": "Größtes Mistral-Modell"
+      },
+      {
+        "id": "mistral-medium",
+        "name": "Mistral Medium (via Qolaba)",
+        "provider": "Mistral AI",
+        "contextWindow": 32000,
+        "description": "Ausgewogenes Modell"
+      },
+      {
+        "id": "mistral-small",
+        "name": "Mistral Small (via Qolaba)",
+        "provider": "Mistral AI",
+        "contextWindow": 32000,
+        "description": "Kompaktes und schnelles Modell"
+      }
+    ]
+  },
+
+  "parameters": {
+    "temperature": 0.7,
+    "maxTokens": 2000,
+    "topP": 1.0,
+    "frequencyPenalty": 0,
+    "presencePenalty": 0
+  },
+
+  "advanced": {
+    "timeout": 60000,
+    "retries": 3,
+    "retryDelay": 1000
+  },
+
+  "_": {
+    "notes": [
+      "Ersetzen Sie 'https://ihre-wordpress-site.de' mit Ihrer tatsächlichen Domain",
+      "Ersetzen Sie 'IHR_QOLABA_API_KEY' mit Ihrem Qolaba API Key",
+      "Sie können den defaultModel auf eines der verfügbaren Modelle setzen",
+      "Die Adapter-URL folgt dem Format: https://domain.de/wp-json/opencode-qolaba/v1",
+      "Stellen Sie sicher, dass Ihr WordPress-Plugin aktiviert ist",
+      "Testen Sie die Verbindung mit: curl https://ihre-domain.de/wp-json/opencode-qolaba/v1/health"
+    ],
+    "examples": {
+      "testing": {
+        "description": "Testen Sie die Konfiguration mit diesem Befehl:",
+        "command": "curl -X GET https://ihre-wordpress-site.de/wp-json/opencode-qolaba/v1/models -H 'Authorization: Bearer IHR_QOLABA_API_KEY'"
+      },
+      "quickstart": {
+        "description": "Schnellstart mit OpenCode CLI:",
+        "steps": [
+          "1. Setzen Sie die Umgebungsvariablen:",
+          "   export OPENAI_API_KEY='IHR_QOLABA_API_KEY'",
+          "   export OPENAI_BASE_URL='https://ihre-wordpress-site.de/wp-json/opencode-qolaba/v1'",
+          "",
+          "2. Starten Sie OpenCode:",
+          "   opencode --model gpt-4",
+          "",
+          "3. Oder verwenden Sie die Config-Datei:",
+          "   opencode --config opencode-config.json"
+        ]
+      }
+    }
+  }
+}
